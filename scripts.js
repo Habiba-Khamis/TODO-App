@@ -8,44 +8,46 @@ const todoFilterOptions = document.querySelector(".todo-filter");
 // When clicking the add button
 todoButton.addEventListener("click", addTodo);
 
-// functions
-function addTodo(event) {
-    // Prevent the from from automatic submission
-    event.preventDefault();
+
+// A helper Function to create a new todo
+function createNewTodo() {
 
     // Create the todo container 
     const todoDiv = document.createElement("div");
     todoDiv.classList.add("todo");
 
-    // Create a list item (li)
-    const listItem = document.createElement("li");
+    // Create the todo item (li)
+    const todoItem = document.createElement("li");
+    // Add the class
+    todoItem.classList.add("todo-item");
+    // Change text 
+    todoItem.textContent = todoInput.value;
+    // Append to the main div
+    todoDiv.appendChild(todoItem);
 
-    // Add the class 
-    listItem.classList.add("todo-item");
-
-    // Change its text
-    listItem.innerText = todoInput.value;
-
-    // Append it to the main div
-    todoDiv.appendChild(listItem);
-
-    // Then we need to add the check and delete buttons
-    const deleteBtn = document.createElement("button");
-    deleteBtn.classList.add("trash-btn");
-    
+    // Create the delete and check buttons
+    const trashButton = document.createElement("button");
+    trashButton.classList.add("trash-btn");
     // Display the icon
-    deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
-    todoDiv.appendChild(deleteBtn);
+    trashButton.innerHTML = '<i class="fa-solid fa-trash"></i>';
+    todoDiv.appendChild(trashButton);
 
-    const completeBtn = document.createElement("button");
-    completeBtn.classList.add("complete-btn");
-    completeBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
-
-    // Adding it to the todoDive (not the todo list)
-    todoDiv.appendChild(completeBtn);
+    const checkButton = document.createElement("button");
+    checkButton.classList.add("complete-btn");
+    checkButton.innerHTML = '<i class="fa-solid fa-check"></i>';
+    todoDiv.appendChild(checkButton);
 
     // Append the todo div to the main todo list container
     todoList.appendChild(todoDiv);
+}
+
+// functions
+function addTodo(event) {
+    // Prevent the from from automatic submission
+    event.preventDefault();
+
+    // Call the helper function to create the new todo
+    createNewTodo();
 
     // Clean the input box after adding the todo
     todoInput.value = "";
