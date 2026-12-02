@@ -7,7 +7,11 @@ const todoFilterOptions = document.querySelector(".todo-filter");
 // Event Listeners 
 // When clicking the add button
 todoButton.addEventListener("click", addTodo);
+todoFilterOptions.addEventListener("click", filterTodos);
+todoList.addEventListener("click", checkAndDelete);
 
+
+// functions
 
 // A helper Function to create a new todo
 function createNewTodo() {
@@ -41,7 +45,6 @@ function createNewTodo() {
     todoList.appendChild(todoDiv);
 }
 
-// functions
 function addTodo(event) {
     // Prevent the from from automatic submission
     event.preventDefault();
@@ -49,6 +52,64 @@ function addTodo(event) {
     // Call the helper function to create the new todo
     createNewTodo();
 
+    // Save to local storage
+    saveToLocalStorage(todoInput.value);
+
     // Clean the input box after adding the todo
     todoInput.value = "";
+}
+
+// A helper function to check the save items
+function checkStorage(){
+
+    let todos;
+    if (localStorage.getItem("todos") === null){
+        todos = [];
+    } else {
+        todos = JSON.parse(localStorage.getItem("todos"));
+    }
+    return todos;
+}
+
+// Save to storage
+// This functions take a parameter because we will pass it a value when we call it 
+function saveToLocalStorage(todo) {
+    // 1. Check the local storage
+    // this function returns an array then we save it inside the saveTodos variable
+    let savedTodos = checkStorage();
+
+    // 2. Add the new input item
+    savedTodos.push(todo);
+
+    // 3. Convert the array to a string to save it into the `localStorage`
+    localStorage.setItem("todos",JSON.stringify(savedTodos));
+}
+
+// A function to filter the todos
+function filterTodos(event) {
+    // Grab the todos
+    const todos = checkStorage();
+
+    // Iterate over them 
+    todos.forEach(
+        function(todo) {
+            switch (event.target.value) {
+                case "all":
+                    todo.style.display = "flex";
+                    break;
+                case "completed":
+                    if (todo.classList.contains("completed")){
+                        todo.style.display = "flex";
+                    } else {
+                        todo.style.display = "none";
+                    }
+                case "uncompleted":
+                    if (!todo.classList.contains("completed")){
+                        todo.style.display = "flex";
+                    } else {
+                        todo.style.display = "none"
+                    }
+            }
+        }
+    )
 }
