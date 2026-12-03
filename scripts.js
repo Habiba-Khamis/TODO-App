@@ -6,15 +6,18 @@ const todoFilterOptions = document.querySelector(".todo-filter");
 
 // Event Listeners 
 // When clicking the add button
+document.addEventListener("DOMContentLoaded", renderTodos);
 todoButton.addEventListener("click", addTodo);
 todoFilterOptions.addEventListener("click", filterTodos);
 todoList.addEventListener("click", checkAndDelete);
 
 
+
 // functions
 
 // A Function to create a new todo
-function createNewTodo() {
+// Pass this function an argument so it can be called multiple times in different use cases
+function createNewTodo(todoContent) {
 
     // Create the todo container 
     const todoDiv = document.createElement("div");
@@ -25,7 +28,7 @@ function createNewTodo() {
     // Add the class
     todoItem.classList.add("todo-item");
     // Change text 
-    todoItem.textContent = todoInput.value;
+    todoItem.textContent = todoContent;
     // Append to the main div
     todoDiv.appendChild(todoItem);
 
@@ -51,7 +54,8 @@ function addTodo(event) {
     event.preventDefault();
 
     // Call the helper function to create the new todo
-    createNewTodo();
+    // Pass it the input value that the user inputs as an argument
+    createNewTodo(todoInput.value);
 
     // Save to local storage
     saveToLocalStorage(todoInput.value);
@@ -123,15 +127,39 @@ function removeFromStorage(todo) {
 
     // Get the text of the item we want to delete
     const itemToRemove = todo.children[0].innerText;
-    savedTodos.splice(itemToRemove.IndexOf(itemToRemove), 1);
+    savedTodos.splice(itemToRemove.indexOf(itemToRemove, 1));
 
     localStorage.setItem("todos", JSON.stringify(savedTodos));
 }
 
 
 // Check and delete buttons
-function checkAndDelete() {
+function checkAndDelete(event) {
+    // Grab the item the the use is clicking
+    const item = event.target;
 
+
+    if (item.classList.contains("trash-btn")) {
+        const itemToDelete = item.parentElement;
+        // Add the fall animation
+        itemToDelete.classList.add("fall");
+
+        // Remove from local storage
+        removeFromStorage(itemToDelete);
+    }
+
+    if (item.classList.contains("complete-btn")) {
+        const itemToCheck = item.parentElement;
+        itemToCheck.classList.toggle("completed");
+    }
 }
 
-console.log()
+// Render the elements on the screen when closing and reopening the app
+function renderTodos() {
+    // Get the todos from the local storage
+    const savedTodos = checkStorage();
+
+    savedTodos.forEach(function(todo){
+        createNewTodo(todo);
+    })
+}
