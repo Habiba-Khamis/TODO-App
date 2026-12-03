@@ -13,7 +13,7 @@ todoList.addEventListener("click", checkAndDelete);
 
 // functions
 
-// A helper Function to create a new todo
+// A Function to create a new todo
 function createNewTodo() {
 
     // Create the todo container 
@@ -45,6 +45,7 @@ function createNewTodo() {
     todoList.appendChild(todoDiv);
 }
 
+// Add A new todo item
 function addTodo(event) {
     // Prevent the from from automatic submission
     event.preventDefault();
@@ -59,33 +60,7 @@ function addTodo(event) {
     todoInput.value = "";
 }
 
-// A helper function to check the save items
-function checkStorage(){
-
-    let todos;
-    if (localStorage.getItem("todos") === null){
-        todos = [];
-    } else {
-        todos = JSON.parse(localStorage.getItem("todos"));
-    }
-    return todos;
-}
-
-// Save to storage
-// This functions take a parameter because we will pass it a value when we call it 
-function saveToLocalStorage(todo) {
-    // 1. Check the local storage
-    // this function returns an array then we save it inside the saveTodos variable
-    let savedTodos = checkStorage();
-
-    // 2. Add the new input item
-    savedTodos.push(todo);
-
-    // 3. Convert the array to a string to save it into the `localStorage`
-    localStorage.setItem("todos",JSON.stringify(savedTodos));
-}
-
-// A function to filter the todos
+// Filter the todos
 function filterTodos(event) {
     // Grab the todos
     const todos = checkStorage();
@@ -113,3 +88,50 @@ function filterTodos(event) {
         }
     )
 }
+
+// Check the saved items
+function checkStorage(){
+
+    let todos;
+    if (localStorage.getItem("todos") === null){
+        todos = [];
+    } else {
+        todos = JSON.parse(localStorage.getItem("todos"));
+    }
+    return todos;
+}
+
+// Save to storage
+// This functions take a parameter because we will pass it a value when we call it 
+function saveToLocalStorage(todo) {
+    // 1. Check the local storage
+    // this function returns an array then we save it inside the saveTodos variable
+    let savedTodos = checkStorage();
+
+    // 2. Add the new input item
+    savedTodos.push(todo);
+
+    // 3. Convert the array to a string to save it into the `localStorage`
+    localStorage.setItem("todos",JSON.stringify(savedTodos));
+}
+
+// Remove from the local storage
+function removeFromStorage(todo) {
+
+    // Get the todos from the storage
+    const savedTodos = checkStorage();
+
+    // Get the text of the item we want to delete
+    const itemToRemove = todo.children[0].innerText;
+    savedTodos.splice(itemToRemove.IndexOf(itemToRemove), 1);
+
+    localStorage.setItem("todos", JSON.stringify(savedTodos));
+}
+
+
+// Check and delete buttons
+function checkAndDelete() {
+
+}
+
+console.log()
